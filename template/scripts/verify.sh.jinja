@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+run_quiet() {
+  local label="$1"
+  shift
+  local cmd="$*"
+  local out
+  if ! out="$(bash -c "$cmd" 2>&1)"; then
+    echo "FAIL [$label]: $cmd"
+    echo "$out"
+    exit 1
+  fi
+  echo "PASS [$label]"
+}
+
+{% if lint_command %}run_quiet "lint" {{ lint_command | to_json }}
+{% endif %}{% if test_command %}run_quiet "test" {{ test_command | to_json }}
+{% endif %}{% if not lint_command and not test_command %}echo "PASS [verify] (configure test_command / lint_command in scripts/verify.sh)"
+{% endif %}
