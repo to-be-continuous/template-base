@@ -11,11 +11,14 @@ Ce dépôt sert à la fois :
 | Fichier | Rôle |
 |---|---|
 | `AGENTS.md` | Règles de style, permissions, `ctx7` et garde-fous d'exécution (*ratcheting*) |
+| `.agents/goal-template.md` | Templates structurés pour prompts `/goal` (batch et ciblé) |
 | `.agents/subagent-common.md` | Contrat versionné pour sous-agents en worktrees (remplace `/tmp/subagent-common.md`) |
+| `lefthook.yml` | Orchestration des hooks Git (`pre-commit`, `pre-push`, silencieux en cas de succès) |
+| `.githooks/pre-commit` | Détecte secrets, fichiers `.env`/clés et marqueurs de conflit dans les fichiers stagés |
+| `.githooks/pre-push` | Bloque tout push direct sur la branche par défaut |
 | `.worktreeinclude` | Liste des fichiers locaux ignorés (`.env`) à copier dans chaque worktree |
 | `scripts/verify.sh` | Wrapper de vérification silencieux en cas de succès |
 | `scripts/new-worktree.sh` | Création propre d'un worktree isolé par issue |
-| `.githooks/pre-push` | Bloque tout push direct sur la branche par défaut |
 | `agent-state/issues.json` | Verrou d'état pour éviter les doublons entre sous-agents |
 
 ## Utilisation avec Copier
@@ -31,7 +34,18 @@ copier copy gh:to-be-continuous/template-base .
 copier update
 ```
 
-## Activer le hook Git local
+## Activer les hooks Git (Lefthook)
+
+```bash
+# Méthode recommandée (gère pre-commit + pre-push + lint en parallèle)
+lefthook install
+
+# Lancer les hooks manuellement
+lefthook run pre-commit
+lefthook run pre-push
+```
+
+Fallback si `lefthook` n’est pas installé dans un environnement minimal :
 
 ```bash
 git config core.hooksPath .githooks

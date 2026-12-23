@@ -29,3 +29,11 @@ max_parallel_subagents:
   type: int
   help: Nombre maximal de sous-agents en parallèle
   default: 5
+
+_message_after_copy: |
+  Harness initialisé pour {{ project_name }}.
+  Prochaines étapes :
+    1. Installer les hooks Git : lefthook install
+       (fallback sans lefthook : git config core.hooksPath .githooks)
+    2. Vérifier l'environnement : ./scripts/verify.sh
+    3. Utiliser .agents/goal-template.md pour tes prompts /goal.

@@ -11,10 +11,14 @@
 
 ## Commands
 
+- Install Git hooks: `lefthook install`
+- Run hooks manually: `lefthook run pre-commit` / `lefthook run pre-push`
 - Verify (silent on success): `./scripts/verify.sh`
 {% if test_command %}- Tests: `{{ test_command }}`
 {% endif %}{% if lint_command %}- Lint: `{{ lint_command }}`
 {% endif %}- New worktree: `./scripts/new-worktree.sh <issue-number> <slug>`
+- Goal prompt templates: `.agents/goal-template.md`
+- Subagent contract: `.agents/subagent-common.md`
 
 ## Execution Guardrails
 
