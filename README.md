@@ -1,51 +1,51 @@
 # template-base
 
-Harness de base réutilisable pour les dépôts pilotés par des agents de coding (Antigravity, Pi, Mistral Vibe).
+Reusable base harness for repositories driven by coding agents (Antigravity, Pi, Mistral Vibe).
 
-Ce dépôt sert à la fois :
-- de **GitHub Template repository** (copie initiale simple),
-- de **template Copier** (génération et mises à jour versionnées `copier update`).
+This repository works in two ways:
+- As a **GitHub Template repository** for a simple initial copy.
+- As a **Copier template** for versioned generation and updates with `copier update`.
 
-## Contenu fourni à la racine du projet généré
+## Files Included at the Project Root
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `AGENTS.md` | Règles de style, permissions, `ctx7` et garde-fous d'exécution (*ratcheting*) |
-| `.agents/goal-template.md` | Templates structurés pour prompts `/goal` (batch et ciblé) |
-| `.agents/subagent-common.md` | Contrat versionné pour sous-agents en worktrees (remplace `/tmp/subagent-common.md`) |
-| `lefthook.yml` | Orchestration des hooks Git (`pre-commit`, `pre-push`, silencieux en cas de succès) |
-| `.githooks/pre-commit` | Détecte secrets, fichiers `.env`/clés et marqueurs de conflit dans les fichiers stagés |
-| `.githooks/pre-push` | Bloque tout push direct sur la branche par défaut |
-| `.worktreeinclude` | Liste des fichiers locaux ignorés (`.env`) à copier dans chaque worktree |
-| `scripts/verify.sh` | Wrapper de vérification silencieux en cas de succès |
-| `scripts/new-worktree.sh` | Création propre d'un worktree isolé par issue |
-| `agent-state/issues.json` | Verrou d'état pour éviter les doublons entre sous-agents |
+| `AGENTS.md` | Style rules, permissions, `ctx7` usage, and execution guardrails (*ratcheting*) |
+| `.agents/goal-template.md` | Structured templates for `/goal` prompts (batch and focused) |
+| `.agents/subagent-common.md` | Versioned contract for subagents in worktrees (replaces `/tmp/subagent-common.md`) |
+| `lefthook.yml` | Git hook orchestration (`pre-commit`, `pre-push`, silent on success) |
+| `.githooks/pre-commit` | Detects secrets, `.env` or key files, and conflict markers in staged files |
+| `.githooks/pre-push` | Blocks direct pushes to the default branch |
+| `.worktreeinclude` | List of local ignored files (`.env`) to copy into each worktree |
+| `scripts/verify.sh` | Verification wrapper that stays silent on success |
+| `scripts/new-worktree.sh` | Creates a clean, isolated worktree for each issue |
+| `agent-state/issues.json` | State lock that prevents duplicate work between subagents |
 
-## Utilisation avec Copier
+## Use with Copier
 
 ```bash
-# Créer un nouveau projet
-copier copy gh:to-be-continuous/template-base ./mon-projet
+# Create a new project
+copier copy gh:to-be-continuous/template-base ./my-project
 
-# Appliquer dans un projet existant
+# Apply to an existing project
 copier copy gh:to-be-continuous/template-base .
 
-# Mettre à jour quand template-base évolue
+# Update when template-base changes
 copier update
 ```
 
-## Activer les hooks Git (Lefthook)
+## Enable Git Hooks (Lefthook)
 
 ```bash
-# Méthode recommandée (gère pre-commit + pre-push + lint en parallèle)
+# Recommended method (runs pre-commit, pre-push, and lint in parallel)
 lefthook install
 
-# Lancer les hooks manuellement
+# Run hooks manually
 lefthook run pre-commit
 lefthook run pre-push
 ```
 
-Fallback si `lefthook` n’est pas installé dans un environnement minimal :
+Fallback if `lefthook` is not installed in a minimal environment:
 
 ```bash
 git config core.hooksPath .githooks

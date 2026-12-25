@@ -3,37 +3,37 @@ _templates_suffix: .jinja
 
 project_name:
   type: str
-  help: Nom du projet
+  help: Project name
 
 project_description:
   type: str
-  help: Description courte du projet
+  help: Short project description
   default: ""
 
 default_branch:
   type: str
-  help: Branche principale protégée par le hook pre-push
+  help: Default branch protected by the pre-push hook
   default: main
 
 test_command:
   type: str
-  help: Commande de test (laisser vide si non définie)
+  help: Test command (leave empty if not set)
   default: ""
 
 lint_command:
   type: str
-  help: Commande de lint/format check (laisser vide si non définie)
+  help: Lint and format check command (leave empty if not set)
   default: ""
 
 max_parallel_subagents:
   type: int
-  help: Nombre maximal de sous-agents en parallèle
+  help: Maximum number of parallel subagents
   default: 5
 
 _message_after_copy: |
-  Harness initialisé pour {{ project_name }}.
-  Prochaines étapes :
-    1. Installer les hooks Git : lefthook install
-       (fallback sans lefthook : git config core.hooksPath .githooks)
-    2. Vérifier l'environnement : ./scripts/verify.sh
-    3. Utiliser .agents/goal-template.md pour tes prompts /goal.
+  Base harness initialized for {{ project_name }}.
+  Next steps:
+    1. Install Git hooks: lefthook install
+       (fallback without lefthook: git config core.hooksPath .githooks)
+    2. Check the environment: ./scripts/verify.sh
+    3. Use .agents/goal-template.md for your /goal prompts.
